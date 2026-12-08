@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>จำลองหน้าจอ Android — พรีวิวเว็บจริง</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 20px 16px;
+      font-family: "IBM Plex Sans Thai", "Sarabun", sans-serif;
+      background: #EFE6D8;
+      color: #2B180C;
+    }
+
+    /* แถบปุ่มเลือกหน้าเว็บจริงของคุณ */
+    .switcher {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .switcher button {
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #2B180C;
+      background: #FFFFFF;
+      border: 1.5px solid #7A4B2A;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .switcher button.active,
+    .switcher button:hover {
+      background: #C95218;
+      border-color: #C95218;
+      color: #FFFFFF;
+    }
+
+    /* ตัวเครื่องสมาร์ตโฟน Android */
+    .android-frame {
+      position: relative;
+      width: 380px;
+      max-width: 100%;
+      height: 800px;
+      max-height: 85vh;
+      background: #1B1B1D;
+      border-radius: 34px;
+      padding: 11px;
+      box-shadow:
+        0 0 0 2px #3C3C40,
+        0 24px 56px rgba(43, 24, 12, 0.30);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ปุ่มปรับเสียงและปุ่มพาวเวอร์ด้านขวาของเครื่อง */
+    .android-frame::before {
+      content: "";
+      position: absolute;
+      right: -4px;
+      top: 130px;
+      width: 3px;
+      height: 76px;
+      background: #3C3C40;
+      border-radius: 0 3px 3px 0;
+    }
+
+    .android-frame::after {
+      content: "";
+      position: absolute;
+      right: -4px;
+      top: 230px;
+      width: 3px;
+      height: 44px;
+      background: #3C3C40;
+      border-radius: 0 3px 3px 0;
+    }
+
+    /* แถบ Status Bar ด้านบน + รูกล้องหน้า (Punch-hole) */
+    .android-top {
+      position: relative;
+      height: 30px;
+      background: #FFFFFF;
+      border-radius: 24px 24px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #2B180C;
+      flex-shrink: 0;
+    }
+
+    .punch-hole {
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 15px;
+      height: 15px;
+      background: #121214;
+      border: 2px solid #2A2A2E;
+      border-radius: 50%;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+    }
+
+    /* หน้าจอเว็บจริงของคุณ */
+    .android-screen {
+      flex: 1;
+      width: 100%;
+      border: 0;
+      background: #FAF4EA;
+    }
+
+    /* แถบปุ่มนำทาง 3 ปุ่มด้านล่างแบบ Android */
+    .android-nav {
+      height: 40px;
+      background: #1B1B1D;
+      border-radius: 0 0 24px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 36px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 0;
+      color: #D4D4D8;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ปุ่มสลับดูไฟล์ HTML จริงในโฟลเดอร์ของคุณ -->
+  <div class="switcher">
+    <button type="button" onclick="openPage('index.html', this)">Welcome</button>
+    <button type="button" class="active" onclick="openPage('home.html', this)">Home</button>
+    <button type="button" onclick="openPage('map.html', this)">Map</button>
+    <button type="button" onclick="openPage('setting.html', this)">Setting</button>
+    <button type="button" onclick="openPage('addco.html', this)">Add Post</button>
+  </div>
+
+  <!-- ตัวเครื่อง Android -->
+  <div class="android-frame">
+    <div class="android-top">
+      <span>11:13</span>
+      <div class="punch-hole" title="กล้องหน้า"></div>
+      <div class="status-icons">
+        <span>Wi-Fi</span>
+        <span>5G</span>
+        <span>92%</span>
+      </div>
+    </div>
+
+    <iframe id="appScreen" class="android-screen" src="home.html" title="หน้าจอจำลอง Android"></iframe>
+
+    <!-- แถบปุ่มควบคุมด้านล่างของ Android (ย้อนกลับ / โฮม / แอปล่าสุด) -->
+    <div class="android-nav">
+      <button type="button" class="nav-btn" title="ย้อนกลับ" onclick="goBack()">◁</button>
+      <button type="button" class="nav-btn" title="หน้าหลัก" onclick="goHome()">○</button>
+      <button type="button" class="nav-btn" title="รีเฟรชหน้า" onclick="reloadScreen()">□</button>
+    </div>
+  </div>
+
+  <script>
+    const screen = document.getElementById('appScreen');
+
+    function openPage(fileName, btn) {
+      screen.src = fileName;
+      document.querySelectorAll('.switcher button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function goBack() {
+      try { screen.contentWindow.history.back(); } catch (e) {}
+    }
+
+    function goHome() {
+      const homeBtn = document.querySelectorAll('.switcher button')[1];
+      openPage('home.html', homeBtn);
+    }
+
+    function reloadScreen() {
+      screen.src = screen.src;
+    }
+  </script>
+
+</body>
+</html>
